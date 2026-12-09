@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen de Scratch · UD1</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --ink:#1d2330; --muted:#5b6475; --line:#e3e6ee; --accent:#4c5fd5;
+    --ok:#1f9d55; --bad:#d64545;
+    --ev:#FFBF00; --ctl:#FFAB19; --var:#FF8C1A; --op:#59C059; --look:#9966FF; --my:#FF6680; --mot:#4C97FF; --sen:#5CB1D6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14161c; --card:#1d2029; --ink:#e8eaf0; --muted:#a2a9b8; --line:#2e3240; --accent:#8a9bff; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:900px;margin:0 auto;padding:28px 18px 80px}
+  h1{font-size:1.8rem;margin:0 0 4px}
+  h2{font-size:1.3rem;margin:0}
+  h3{font-size:1.05rem;margin:0}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 18px}
+  .sechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .tag{font-size:.85rem;color:var(--muted)}
+  .badge{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);margin-left:6px}
+  .ex{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+  .q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+  .q label{flex:1 1 320px}
+  .q input{width:120px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:1rem}
+  .q input.ok{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 25%,transparent)}
+  .q input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 25%,transparent)}
+  .mark{font-weight:700;min-width:1.2em}
+  .mark.ok{color:var(--ok)} .mark.bad{color:var(--bad)}
+  button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:9px 16px;background:var(--accent);color:#fff;font-weight:600}
+  button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .score{font-weight:700}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:620px){.grid2{grid-template-columns:1fr}}
+  .field label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:4px}
+  .field input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:1rem}
+  .note{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.95rem}
+  ul.req{margin:8px 0 0;padding-left:22px} ul.req li{margin:3px 0}
+  .check{font-size:.93rem;color:var(--muted);margin-top:8px}
+  .check b{color:var(--ink)}
+  details{margin-top:10px}
+  summary{cursor:pointer;color:var(--accent);font-weight:600}
+  code{background:color-mix(in srgb,var(--muted) 15%,transparent);padding:1px 6px;border-radius:5px;font-size:.92em}
+
+  /* ---------- bloques estilo Scratch ---------- */
+  .scripts{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start;margin:12px 0 6px;overflow-x:auto;padding-bottom:4px}
+  .script{display:inline-flex;flex-direction:column;font:600 13.5px/1.2 "Helvetica Neue",Arial,sans-serif;color:#fff}
+  .b{display:flex;align-items:center;gap:5px;padding:7px 10px;border-radius:5px;margin-bottom:2px;width:max-content;min-width:120px;border:1px solid rgba(0,0,0,.12)}
+  .hat{border-radius:16px 16px 5px 5px;padding-top:11px}
+  .def{border-radius:16px 16px 5px 5px;padding:11px 12px 8px}
+  .c{display:flex;flex-direction:column;width:max-content;margin-bottom:2px}
+  .c>.top,.c>.mid,.c>.bot{display:flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid rgba(0,0,0,.12)}
+  .c>.top{border-radius:5px 5px 0 0}
+  .c>.mid{border-radius:0}
+  .c>.bot{border-radius:0 0 5px 5px;min-height:14px;padding:4px 10px}
+  .c>.in{border-left:16px solid;padding:2px 0 2px 0;display:flex;flex-direction:column;min-height:24px}
+  .r{display:inline-flex;align-items:center;gap:4px;background:#fff;color:#575e75;border-radius:999px;padding:2px 9px;font-weight:600;min-width:22px;justify-content:center}
+  .rv{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px;color:#fff;border:1px solid rgba(0,0,0,.15)}
+  .bool{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;color:#fff;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%);border:none}
+  .dd::after{content:" ▾";font-size:.8em}
+  .ev{background:var(--ev);color:#fff}.ctl{background:var(--ctl)}.var{background:var(--var)}.op{background:var(--op)}
+  .look{background:var(--look)}.my{background:var(--my)}.mot{background:var(--mot)}.sen{background:var(--sen)}
+  .in.ctl{border-color:var(--ctl)} .in.my{border-color:var(--my)}
+  .cat{font-size:.78rem;color:var(--muted);margin-top:2px}
+  .proto{background:color-mix(in srgb,var(--my) 70%,#000 0%);filter:brightness(.92);border-radius:5px;padding:4px 9px}
+
+  .hidden{display:none}
+  .err{color:var(--bad);font-weight:600;margin:8px 0 0}
+  .ok-msg{color:var(--ok);font-weight:600}
+  textarea{width:100%;min-height:110px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:14px/1.4 ui-monospace,Menlo,Consolas,monospace}
+  a.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:9px;padding:9px 16px;font-weight:600}
+  table{border-collapse:collapse;width:100%;font-size:.95rem} td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  .who{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
+  .who b{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Examen de Scratch · UD1</h1>
+  <p class="sub">Variables, condicionales, repeticiones y bloques propios. Duración recomendada: 50 minutos.</p>
+
+  <!-- ============ ENTRADA ============ -->
+  <section class="card" id="entrada">
+    <h2>Empieza aquí</h2>
+    <p style="margin:6px 0 0">Escribe tu nombre completo. Cada alumno tiene una versión distinta de la prueba, que depende de su nombre.</p>
+    <div class="grid2" style="margin-top:12px">
+      <div class="field"><label for="nombre">Nombre y apellidos</label><input id="nombre" autocomplete="off"></div>
+      <div class="field"><label for="grupo">Grupo</label><input id="grupo" autocomplete="off"></div>
+    </div>
+    <div class="row"><button id="btnEmpezar">Empezar la prueba</button></div>
+    <p class="err hidden" id="errNombre">Escribe tu nombre y apellidos para empezar.</p>
+  </section>
+
+  <!-- ============ PRUEBA ============ -->
+  <div id="prueba" class="hidden">
+    <section class="card">
+      <h2>Tu prueba</h2>
+      <div class="who" style="margin-top:6px">
+        <span>Alumno: <b id="qNombre"></b></span><span>Grupo: <b id="qGrupo"></b></span>
+        <span>Versión <b id="qVersion"></b></span><span>Inicio <b id="qInicio"></b></span>
+      </div>
+      <div class="note"><b>Cómo se entrega.</b> Se entregan <b>dos cosas</b>: un documento de Google Docs llamado «Examen Scratch · tus apellidos» y tu archivo de Scratch. Si el profesor corrige leyendo solo el documento, lo que no esté dentro no se puede puntuar. El documento lleva, por este orden:
+        <ol style="margin:8px 0 0;padding-left:22px">
+          <li><b>Tus datos y la Parte 1, como texto.</b> Pulsa «Copiar mis respuestas» (en la Parte 1) y pega el resultado al principio del documento. Tiene que quedar como texto, no como imagen: ahí van tu nombre, grupo, versión y tus 8 respuestas.</li>
+          <li><b>Una captura de esta página</b> en la que se vean tu nombre, tu versión y la hora del equipo.</li>
+          <li><b>Un apartado por cada ejercicio de la Parte 2</b>, con su título («E1», «E2», «E3» y «Extra», si lo haces), y debajo:
+            <ul style="margin:4px 0 0;padding-left:20px">
+              <li>una captura del <b>código completo</b> de los sprites que has tocado, con todos los bloques visibles y legibles (si no cabe, haz varias capturas);</li>
+              <li>una captura del <b>escenario</b> con el resultado, con las variables a la vista (marca sus casillas para que se vean en el escenario).</li>
+            </ul></li>
+          <li>Si no has hecho un ejercicio, deja su título y escribe «No realizado».</li>
+          <li><b>Tu proyecto de Scratch.</b> Guárdalo en tu ordenador con <b>Archivo → Guardar en tu ordenador</b> y entrega también ese archivo <code>.sb3</code> en Classroom, junto con el documento.</li>
+        </ol>
+        <p style="margin:10px 0 0"><b>Qué debe verse en cada captura del escenario:</b> E1, <code>vidas</code> y <code>puntos</code> con valores que demuestren que funciona · E2, la Nave parada en el límite con su posición x visible · E3, el mensaje «Fin del juego» y la <code>velocidad</code> ya cambiada · Extra, el bloque propio en el código.</p>
+        <p style="margin:8px 0 0">Al terminar, entrega en Classroom el documento y el archivo <code>.sb3</code>.</p></div>
+      <div class="row"><button class="ghost" id="btnOtra">Empezar con otro nombre</button><span id="confirmOtra" class="hidden"> Se borrarán tus respuestas. <button id="btnOtraSi">Sí, borrar y empezar de nuevo</button> <button class="ghost" id="btnOtraNo">Cancelar</button></span></div>
+    </section>
+
+    <!-- ===== PARTE 1 ===== -->
+    <section class="card" id="parte1">
+      <div class="sechead"><h2>Parte 1 · Leer código</h2><span class="tag">4 puntos · 12 minutos</span></div>
+      <p style="margin:4px 0 0">Solo se lee y se contesta. Escribe cada respuesta tal cual (un número). No hace falta abrir Scratch. Cada pregunta vale 0,5 puntos.</p>
+      <div id="p1"></div>
+      <div class="row">
+        <button id="btnGuardar">Guardar mis respuestas</button>
+        <button class="ghost" id="btnCopiar">Copiar mis respuestas</button>
+        <span id="estadoGuardar" class="tag"></span>
+      </div>
+      <div id="cajaCopia" class="hidden" style="margin-top:10px">
+        <p class="tag" style="margin:0 0 6px">No se ha podido copiar solo: selecciona este texto, cópialo y pégalo en tu documento.</p>
+        <textarea id="txtCopia" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- ===== PARTE 2 ===== -->
+    <section class="card" id="parte2">
+      <div class="sechead"><h2>Parte 2 · Construir: esquiva meteoritos</h2><span class="tag">6 puntos · 38 minutos</span></div>
+      <p style="margin:4px 0 0">Tres ejercicios de 2 puntos y un extra voluntario que suma 1 punto más. Todos se hacen <b>sobre el mismo proyecto</b>: descarga el archivo de partida, ábrelo en Scratch (Archivo → Cargar desde tu computadora) y ve ampliándolo. Todo empieza al pulsar la <b>bandera verde</b>. Antes de empezar, mira cómo está programado lo que ya trae. Si uno se te resiste, pasa al siguiente.</p>
+      <div class="row"><a class="btn" id="dlPartida" download="esquiva_meteoritos_examen.sb3" href="data:application/octet-stream;base64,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">Descargar esquiva_meteoritos_examen.sb3</a></div>
+      <div class="note"><b>Lo que ya trae el proyecto.</b> Una nave espacial (<b>Nave</b>) en la parte de abajo y un meteorito (<b>Meteorito</b>) que cae desde arriba por una x aleatoria. Hay dos variables: <code>vidas</code> (empieza en 3) y <code>velocidad</code> (empieza en 3; es lo rápido que cae el meteorito). Si el meteorito toca la Nave o baja de y = −160, vuelve a salir por arriba. La Nave ya se mueve con las flechas del teclado, 10 pasos cada vez. Todavía no se descuentan vidas ni hay puntos.</div>
+      <div id="p2"></div>
+    </section>
+  </div>
+
+  <p class="tag" style="text-align:center">Pon el nombre y el grupo en el documento de entrega. Tu versión aparece arriba, en «Tu prueba».</p>
+</main>
+
+<script>
+/* ===================== NÚCLEO: nombre -> versión de la prueba ===================== */
+function normName(s){
+  return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()
+    .replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+}
+function hash32(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193);}return h>>>0;}
+function mulberry32(a){return function(){a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+const ri=(rng,a,b)=>a+Math.floor(rng()*(b-a+1));
+const pick=(rng,arr)=>arr[Math.floor(rng()*arr.length)];
+
+/* ---------- mini árbol de bloques + intérprete ---------- */
+const N=v=>({k:'n',v}), VAR=name=>({k:'v',name}), ARG=name=>({k:'a',name});
+const OP=(o,a,b)=>({k:'op',o,a,b}), CMP=(o,a,b)=>({k:'c',o,a,b});
+const SET=(v,e)=>({k:'set',v,e}), ADD=(v,e)=>({k:'add',v,e}), SAY=e=>({k:'say',e});
+const IF=(c,a,b,id)=>({k:'if',c,a,b,id}), REP=(n,body)=>({k:'rep',n,body}),
+      UNTIL=(c,body)=>({k:'until',c,body}), CALL=(name,args)=>({k:'call',name,args});
+
+function run(prog){
+  const vars={}, said=[], cnt={};
+  function ev(e,args){
+    switch(e.k){
+      case 'n': return e.v;
+      case 'v': return vars[e.name];
+      case 'a': return args[e.name];
+      case 'op': {const a=ev(e.a,args),b=ev(e.b,args); return e.o==='+'?a+b:(e.o==='-'?a-b:a*b);}
+      case 'c':  {const a=ev(e.a,args),b=ev(e.b,args); return e.o==='<'?a<b:(e.o==='>'?a>b:a===b);}
+    }
+    throw new Error('expr '+e.k);
+  }
+  function ex(list,args){
+    for(const s of list){
+      switch(s.k){
+        case 'set': vars[s.v]=ev(s.e,args); break;
+        case 'add': vars[s.v]+=ev(s.e,args); break;
+        case 'say': said.push(ev(s.e,args)); break;
+        case 'if': {const c=ev(s.c,args); if(s.id){cnt[s.id]=cnt[s.id]||{t:0,f:0}; cnt[s.id][c?'t':'f']++;} ex(c?s.a:(s.b||[]),args); break;}
+        case 'rep': {const n=ev(s.n,args); for(let i=0;i<n;i++) ex(s.body,args); break;}
+        case 'until': {let g=0; while(!ev(s.c,args)){ex(s.body,args); if(++g>500) throw new Error('bucle infinito');} break;}
+        case 'call': {const d=prog.defs[s.name]; const a={}; d.params.forEach((p,i)=>a[p]=ev(s.args[i],args)); ex(d.body,a); break;}
+        default: throw new Error('stmt '+s.k);
+      }
+    }
+  }
+  ex(prog.main,{});
+  return {vars,said,cnt,last:said[said.length-1]};
+}
+
+/* ---------- ejercicios de la Parte 1 ---------- */
+// Ej1 · variables + condicional
+function ex1(rng){
+  for(let tries=0;tries<500;tries++){
+    const A=ri(rng,3,7),B=ri(rng,2,5),M=ri(rng,2,3),D=ri(rng,1,3), thenFirst=rng()<0.5, v1=A+B;
+    let C,A2;
+    if(thenFirst){C=v1+ri(rng,1,3); A2=(C-B)+ri(rng,0,2);} else {C=v1-ri(rng,0,2); A2=(C-B)-ri(rng,1,2);}
+    if(A2<1||A2===A) continue;
+    const prog=a=>({defs:{},main:[SET('vidas',N(a)),ADD('vidas',N(B)),
+      IF(CMP('<',VAR('vidas'),N(C)),[SET('vidas',OP('*',VAR('vidas'),N(M)))],[ADD('vidas',N(-D))],'c'),SAY(VAR('vidas'))]});
+    const r1=run(prog(A)), r2=run(prog(A2));
+    if(r1.last===r2.last||r1.last<1||r2.last<1||r1.last>40||r2.last>40) continue;
+    return {titulo:'Ejercicio 1',cat:'Variables · Control + Operadores · Apariencia',prog:prog(A),
+      qs:[{t:'¿Qué dice el sprite?',a:r1.last},
+          {t:`Si el primer bloque diera a vidas el valor ${A2}, ¿qué diría?`,a:r2.last}]};
+  }
+  throw new Error('ex1');
+}
+// Ej2 · repeticiones + condicional
+function ex2(rng){
+  for(let tries=0;tries<500;tries++){
+    const A=ri(rng,1,3),T=ri(rng,5,9),M=ri(rng,2,3),D=ri(rng,1,3);
+    const prog=reps=>({defs:{},main:[SET('puntos',N(A)),
+      REP(N(reps),[IF(CMP('<',VAR('puntos'),N(T)),[SET('puntos',OP('*',VAR('puntos'),N(M)))],[ADD('puntos',N(-D))],'c')]),
+      SAY(VAR('puntos'))]});
+    const r1=run(prog(4)), r2=run(prog(5));
+    const c=r1.cnt.c;
+    if(c.t<1||c.f<1||r1.last===r2.last||r1.last<0||r2.last<0||r1.last>60||r2.last>60) continue;
+    return {titulo:'Ejercicio 2',cat:'Variables · Control · Operadores · Apariencia',prog:prog(4),
+      qs:[{t:'¿Qué dice el sprite?',a:r1.last},
+          {t:'Si fuera «repetir 5 veces», ¿qué diría?',a:r2.last}]};
+  }
+  throw new Error('ex2');
+}
+// Ej3 · bloque propio con entrada + condicional
+function ex3(rng){
+  for(let tries=0;tries<500;tries++){
+    const U=ri(rng,2,4),X=ri(rng,2,3),S=ri(rng,10,16);
+    const w=[ri(rng,1,6),ri(rng,1,6),ri(rng,1,6),ri(rng,1,6)];
+    const prog={defs:{golpe:{params:['daño'],body:[
+        IF(CMP('>',ARG('daño'),N(U)),[ADD('vidas',N(-X))],[ADD('vidas',N(-1))],'g')]}},
+      main:[SET('vidas',N(S)),...w.map(x=>CALL('golpe',[N(x)])),SAY(VAR('vidas'))]};
+    const r=run(prog), c=r.cnt.g;
+    if(c.f<1||c.f>3||c.t<1||r.last<1) continue;
+    return {titulo:'Ejercicio 3',cat:'Mis bloques · Control + Operadores · Variables',prog,
+      qs:[{t:'¿Qué dice el sprite?',a:r.last},
+          {t:'¿Cuántas veces se ejecuta la rama «si no»?',a:c.f}]};
+  }
+  throw new Error('ex3');
+}
+// Ej4 · bloque propio + repetir hasta que
+function ex4(rng){
+  for(let tries=0;tries<500;tries++){
+    const H=ri(rng,30,48),P0=ri(rng,1,3),L=ri(rng,0,6);
+    const prog={defs:{caer:{params:[],body:[SET('altura',OP('-',VAR('altura'),VAR('paso'))),ADD('paso',N(1))]}},
+      main:[SET('altura',N(H)),SET('paso',N(P0)),SET('saltos',N(0)),
+        UNTIL(CMP('<',VAR('altura'),N(L)),[CALL('caer',[]),ADD('saltos',N(1))]),SAY(VAR('altura'))]};
+    const r=run(prog), saltos=r.vars.saltos;
+    if(saltos<3||saltos>6||r.last===saltos) continue;
+    return {titulo:'Ejercicio 4',cat:'Mis bloques · Control + Operadores · Variables',prog,
+      qs:[{t:'¿Qué dice el sprite?',a:r.last},
+          {t:'¿Cuánto vale saltos al terminar?',a:saltos}]};
+  }
+  throw new Error('ex4');
+}
+
+/* ---------- versión completa de un alumno ---------- */
+function makeVersion(name){
+  const key=normName(name), seed=hash32(key);
+  const sub=k=>mulberry32((seed^Math.imul(k+1,0x9E3779B1))>>>0);
+  const K=pick(sub(10),[1,2,3]), L=pick(sub(11),[160,170,180,190,200,210]),
+        T=10, Y=6; // la velocidad sube a Y al llegar a T puntos (fijos para todos)
+  return {key,seed,code:'V'+(100+seed%900),
+    p1:[ex1(sub(1)),ex2(sub(2)),ex3(sub(3)),ex4(sub(4))],
+    p2:{K,L,T,Y}};
+}
+
+
+/* ===================== DIBUJO DE BLOQUES (estilo Scratch) ===================== */
+const R  = t => `<span class="r">${t}</span>`;
+const V  = (n,c='var') => `<span class="rv ${c}">${n}</span>`;
+const DD = (t,c='var') => `<span class="rv ${c} dd" style="filter:brightness(.9)">${t}</span>`;
+const BO = (t,c='op') => `<span class="bool ${c}">${t}</span>`;
+const ARGH = t => `<span class="rv my">${t}</span>`;
+const hat = (t,c='ev') => `<div class="b hat ${c}">${t}</div>`;
+const defb = (t) => `<div class="b def my">definir ${t}</div>`;
+const cmd = (c,t) => `<div class="b ${c}">${t}</div>`;
+const IFH = (cond,body,els) => `<div class="c">
+  <div class="top ctl">si ${cond} entonces</div><div class="in ctl">${body.join('')}</div>
+  ${els?`<div class="mid ctl">si no</div><div class="in ctl">${els.join('')}</div>`:''}
+  <div class="bot ctl"></div></div>`;
+const LOOPH = (head,body,end=true) => `<div class="c"><div class="top ctl">${head}</div><div class="in ctl">${body.join('')}</div><div class="bot ctl">${end?'':'↻'}</div></div>`;
+const clic = hat('al hacer clic en <span style="background:#4cbf56;border-radius:4px;padding:0 5px">⚑</span>');
+const setv = (v,x) => cmd('var',`dar a ${DD(v)} el valor ${x}`);
+const chv  = (v,x) => cmd('var',`sumar a ${DD(v)} ${x}`);
+const sayb = (x,s) => cmd('look',`decir ${x} durante ${R(s)} segundos`);
+const script = (...b) => `<div class="script">${b.join('')}</div>`;
+
+/* ---- árbol -> HTML ---- */
+const SYM={'*':'×','-':'−','+':'+','<':'&lt;','>':'&gt;','=':'='};
+function rx(e){
+  switch(e.k){
+    case 'n': return R(e.v);
+    case 'v': return V(e.name);
+    case 'a': return ARGH(e.name);
+    case 'op': return `<span class="rv op">${rx(e.a)} ${SYM[e.o]} ${rx(e.b)}</span>`;
+    case 'c': return BO(`${rx(e.a)} ${SYM[e.o]} ${rx(e.b)}`);
+  }
+}
+function rs(s){
+  switch(s.k){
+    case 'set': return setv(s.v,rx(s.e));
+    case 'add': return chv(s.v,rx(s.e));
+    case 'say': return sayb(rx(s.e),2);
+    case 'if':  return IFH(rx(s.c),s.a.map(rs),s.b?s.b.map(rs):null);
+    case 'rep': return LOOPH(`repetir ${rx(s.n)} veces`,s.body.map(rs));
+    case 'until': return LOOPH(`repetir hasta que ${rx(s.c)}`,s.body.map(rs));
+    case 'call': return cmd('my',[s.name,...s.args.map(rx)].join(' '));
+  }
+}
+function renderProg(prog){
+  let h='';
+  for(const [name,d] of Object.entries(prog.defs)){
+    h+=script(defb([name,...d.params.map(ARGH)].join(' ')),...d.body.map(rs));
+  }
+  h+=script(clic,...prog.main.map(rs));
+  return h;
+}
+
+/* ---- Parte 1 completa (con o sin respuestas) ---- */
+function renderP1(v,conRespuestas){
+  return v.p1.map((ex,i)=>`<div class="ex"><h3>${ex.titulo}<span class="badge">1 punto</span></h3>
+    <div class="scripts">${renderProg(ex.prog)}</div><div class="cat">${ex.cat}</div>`+
+    ex.qs.map((q,j)=>`<div class="q"><label for="a${i}${j}">${q.t}</label>`+
+      (conRespuestas?`<span class="score" style="color:var(--ok)">${q.a}</span>`
+                    :`<input id="a${i}${j}" data-k="${i+1}${'ab'[j]}" inputmode="text" autocomplete="off" spellcheck="false">`)+
+      `</div>`).join('')+`</div>`).join('');
+}
+
+/* ---- enunciados de la Parte 2 (dependen de los parámetros del alumno) ---- */
+function p2Exercises(p){
+  const pts = p.K===1 ? '1 punto' : `${p.K} puntos`;
+  return [
+   {id:'E1',area:'Variables',pts:'2 puntos · 8 min',titulo:'Puntos y vidas',sprite:'Meteorito',
+    txt:'El juego tiene que llevar la cuenta de los puntos y de las vidas.',
+    req:[`Crea una variable <code>puntos</code> que valga 0 al empezar cada partida.`,
+         `Cada vez que un meteorito llega abajo sin chocar con la Nave (lo has esquivado), el jugador gana <b>${pts}</b>.`,
+         `Cada vez que un meteorito choca con la Nave, el jugador pierde una vida.`],
+    check:`Deja que un meteorito choque con la Nave: <code>vidas</code> pasa de 3 a 2. Esquiva dos meteoritos: <code>puntos</code> debe valer ${2*p.K}. Al volver a pulsar la bandera, todo vuelve a 3 vidas y 0 puntos.`},
+   {id:'E2',area:'Condicionales',pts:'2 puntos · 8 min',titulo:'Límites de la Nave',sprite:'Nave',
+    txt:'La Nave ya se mueve con las flechas, pero se sale del escenario. Ponle límites.',
+    req:[`La Nave no puede pasar de <b>x = ${p.L}</b> por la derecha.`,
+         `Tampoco puede pasar de <b>x = −${p.L}</b> por la izquierda.`,
+         `En el resto de posiciones debe moverse igual que antes.`],
+    check:`Mantén pulsada la flecha derecha: la Nave avanza y se queda parada en x = ${p.L}. Con la izquierda se para en x = −${p.L}. (Para ver la x, marca la casilla de «posición x» del sprite.)`},
+   {id:'E3',area:'Repeticiones',pts:'2 puntos · 12 min',titulo:'Fin de la partida y más dificultad',sprite:'Meteorito',
+    txt:'Ahora la partida tiene que terminar y, además, ir poniéndose más difícil. Este ejercicio usa la variable <code>puntos</code> del E1.',
+    req:[`El meteorito ya no puede caer para siempre: el juego continúa solo mientras al jugador le queden vidas.`,
+         `Cuando se acaban las vidas, el Meteorito dice «Fin del juego» durante 2 segundos, desaparece y se detiene todo el programa.`,
+         `Cuando el jugador llega a <b>${p.T} puntos</b> (o más), los meteoritos pasan a caer a <b>velocidad ${p.Y}</b> en vez de a 3.`],
+    check:`Deja que choquen tres meteoritos: sale el mensaje, el Meteorito desaparece y la Nave ya no responde a las flechas. En otra partida, esquiva meteoritos hasta llegar a ${p.T} puntos o más: <code>velocidad</code> pasa de 3 a ${p.Y} y ya no vuelve a bajar. Al volver a pulsar la bandera, la velocidad vuelve a 3.`},
+   {id:'Extra',area:'Voluntario',pts:'+1 punto extra · 10 min',titulo:'Bloque «reaparecer»',sprite:'Meteorito',
+    txt:'En el código del Meteorito hay una misma acción repetida varias veces: volver arriba a una posición aleatoria. Vamos a agruparla en un bloque propio.',
+    req:[`Crea un bloque propio llamado <b>reaparecer</b> con una entrada <code>altura</code>. Debe colocar el meteorito en una x al azar entre −200 y 200, a la altura indicada.`,
+         `Úsalo (con altura 170) en todos los sitios donde el meteorito vuelve arriba.`],
+    check:`El juego funciona exactamente igual que antes, pero la acción de volver arriba solo está programada una vez, dentro del bloque propio.`},
+  ];
+}
+function renderP2(p,sinNota){
+  return p2Exercises(p).map(ex=>`<div class="ex"><div class="sechead"><h3>${ex.id} · ${ex.titulo}<span class="badge">${ex.area}</span></h3><span class="tag">${ex.pts}</span></div>
+    <p style="margin:6px 0 0">Sprite «${ex.sprite}». ${ex.txt}</p>
+    <ul class="req">${ex.req.map(r=>`<li>${r}</li>`).join('')}</ul>
+    <p class="check"><b>Comprobación:</b> ${ex.check}</p></div>`).join('');
+}
+
+
+/* ===================== PÁGINA DEL ALUMNO ===================== */
+const KEY='scratch-ud1-examen-v1';
+let st=null, ver=null;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const fmt=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+function loadSt(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+function saveSt(){try{localStorage.setItem(KEY,JSON.stringify(st));return true;}catch(e){return false;}}
+function clearSt(){try{localStorage.removeItem(KEY);}catch(e){}}
+
+function collect(){const r={};document.querySelectorAll('#p1 input').forEach(i=>r[i.dataset.k]=i.value);return r;}
+function textoRespuestas(){
+  const r=collect(), L=[];
+  L.push(`Examen de Scratch UD1 · ${st.nombre} · Grupo ${st.grupo||'-'}`);
+  L.push(`Versión ${ver.code} · inicio ${st.inicio}`);
+  for(const k of Object.keys(r)) L.push(`${k}: ${r[k].trim()}`);
+  return L.join('\n');
+}
+function mostrar(){
+  ver=makeVersion(st.nombre);
+  $('entrada').classList.add('hidden'); $('prueba').classList.remove('hidden');
+  $('qNombre').textContent=st.nombre; $('qGrupo').textContent=st.grupo||'—';
+  $('qVersion').textContent=ver.code; $('qInicio').textContent=st.inicio;
+  $('p1').innerHTML=renderP1(ver,false);
+  $('p2').innerHTML=renderP2(ver.p2);
+  document.querySelectorAll('#p1 input').forEach(i=>{
+    if(st.resp&&st.resp[i.dataset.k]!=null) i.value=st.resp[i.dataset.k];
+    i.addEventListener('input',()=>{st.resp=collect();saveSt();$('estadoGuardar').textContent='';});
+  });
+  window.scrollTo(0,0);
+}
+$('btnEmpezar').onclick=()=>{
+  const nombre=$('nombre').value.replace(/\s+/g,' ').trim(), grupo=$('grupo').value.trim();
+  if(normName(nombre).length<3){$('errNombre').classList.remove('hidden');return;}
+  st={nombre,grupo,inicio:fmt(new Date()),resp:{}}; saveSt(); mostrar();
+};
+$('nombre').addEventListener('keydown',e=>{if(e.key==='Enter')$('btnEmpezar').click();});
+$('btnGuardar').onclick=()=>{
+  st.resp=collect(); const ok=saveSt(); const d=new Date();
+  $('estadoGuardar').innerHTML=ok?`<span class="ok-msg">Guardado a las ${pad(d.getHours())}:${pad(d.getMinutes())}</span> en este navegador.`
+    :'No se ha podido guardar en este navegador: usa «Copiar mis respuestas».';
+};
+$('btnCopiar').onclick=async()=>{
+  st.resp=collect(); saveSt(); const t=textoRespuestas();
+  try{await navigator.clipboard.writeText(t); $('estadoGuardar').innerHTML='<span class="ok-msg">Copiado.</span> Pégalo en tu documento.'; $('cajaCopia').classList.add('hidden');}
+  catch(e){$('txtCopia').value=t; $('cajaCopia').classList.remove('hidden'); $('txtCopia').select();}
+};
+$('btnOtra').onclick=()=>{$('btnOtra').classList.add('hidden');$('confirmOtra').classList.remove('hidden');};
+$('btnOtraNo').onclick=()=>{$('confirmOtra').classList.add('hidden');$('btnOtra').classList.remove('hidden');};
+$('btnOtraSi').onclick=()=>{clearSt(); location.reload();};
+
+st=loadSt(); if(st&&st.nombre) mostrar(); else st=null;
+</script>
+</body>
+</html>
